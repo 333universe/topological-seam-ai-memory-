@@ -49,7 +49,7 @@ class MetaPatternEngine:
 
         n = len(states)
         # Separate normal flow nodes from shock anomalies so anomalies aren't averaged out
-        shock_nodes = [s for s in states if s.in_shock or s.seam_shear > 0.18]
+        shock_nodes = [s for s in states if s.in_shock or s.seam_shear > 0.28]
         normal_nodes = [s for s in states if s not in shock_nodes] or list(states)
 
         # Compute macro-centroid over baseline states
