@@ -47,7 +47,7 @@ class MetaContextStore:
         self.active_window.append(node)
 
         # Pin high-shear shock turns so critical edge cases are never lost
-        if state.in_shock or state.seam_shear > 0.18:
+        if state.in_shock or state.seam_shear > 0.28:
             self.pinned_shocks.append(node)
 
         if len(self.active_window) > self.window_size:
