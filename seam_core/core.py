@@ -32,6 +32,15 @@ class SimplexState:
 
     def __post_init__(self) -> None:
         self.normalize()
+        if (
+            self.pre_E == EQUILIBRIUM_TARGET
+            and self.pre_B == EQUILIBRIUM_TARGET
+            and self.pre_C == EQUILIBRIUM_TARGET
+        ):
+            self.pre_E = self.E
+            self.pre_B = self.B
+            self.pre_C = self.C
+            
 
     def normalize(self) -> None:
         """Projects (E, B, C) onto the 0.9999 triad while locking O = 0.0001."""
