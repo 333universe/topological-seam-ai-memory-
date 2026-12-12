@@ -37,9 +37,9 @@ class TestTopologicalSeamFoundation(unittest.TestCase):
         bridge = TopologyBridge()
         # Cluster nodes heavily toward high E (novelty), leaving B (grounding) empty
         skewed_states = [
-            SimplexState(E=0.70, B=0.15, C=0.1499),
-            SimplexState(E=0.68, B=0.16, C=0.1599),
-            SimplexState(E=0.72, B=0.14, C=0.1399),
+            SimplexState(E=0.70, B=0.12, C=0.1799),
+            SimplexState(E=0.68, B=0.13, C=0.1899),
+            SimplexState(E=0.72, B=0.11, C=0.1699),
         ]
         void = bridge.detect_topological_voids(skewed_states, threshold=0.55)
         self.assertIsNotNone(void)
