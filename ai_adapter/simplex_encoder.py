@@ -68,11 +68,19 @@ class AISimplexEncoder:
             grounding_ratio = max(0.01, EQUILIBRIUM_TARGET - demand_penalty)
 
         # 3. Measure Criticality / Efficiency (C): Lexical compression & constraint pressure
+        
+
+        delta_e = (novelty_ratio - EQUILIBRIUM_TARGET) * 0.75
+        delta_b = (grounding_ratio - EQUILIBRIUM_TARGET) * 0.75
+        delta_c = (criticality_ratio - EQUILIBRIUM_TARGET) * 0.60
+        # 3. Measure Criticality / Efficiency (C): Lexical compression & constraint pressure
+        # 3. Measure Criticality / Efficiency (C): Lexical compression & constraint pressure
         unique_density = len(token_set) / len(tokens)
-        criticality_ratio = 0.6 * unique_density + 0.4 * min(1.0, demand_penalty * 2.0)
+        criticality_ratio = 0.35 * unique_density + 0.65 * min(1.0, demand_penalty * 2.0)
 
         delta_e = (novelty_ratio - EQUILIBRIUM_TARGET) * 0.75
         delta_b = (grounding_ratio - EQUILIBRIUM_TARGET) * 0.75
         delta_c = (criticality_ratio - EQUILIBRIUM_TARGET) * 0.60
 
         return self.core.step(state, delta_e=delta_e, delta_b=delta_b, delta_c=delta_c)
+    
