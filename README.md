@@ -1,5 +1,4 @@
 # topological-seam-ai-memory-
-topological-seam-ai-memory 
 
 # 3+1 Topological Seam AI Memory & Epistemic Gap Finder
 
