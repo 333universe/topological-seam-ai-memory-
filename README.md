@@ -1,5 +1,3 @@
-# topological-seam-ai-memory-
-
 # 3+1 Topological Seam AI Memory & Epistemic Gap Finder
 
 An anomaly-preserving episodic memory store, epistemic gap finder (`H2` void gating), and inference-time drift guardrail for AI systems—governed by a conserved **3+1 barycentric simplex** (`E + B + C + O = 1.0000`, where `O = 0.0001` acts as the irreducible structural Seam boundary).
@@ -30,11 +28,13 @@ topological-seam-ai-memory/
 │   ├── meta_context_store.py   # Anomaly-preserving episodic memory for long AI sessions
 │   └── drift_monitor.py        # Inference-time in_shock detector & trajectory stabilizer
 ├── benchmarks/
-│   ├── run_gap_detection.py    # H2 void-gated retrieval vs. standard cosine vector RAG
 │   └── run_memory_retention.py # Tier 2 Meta-Simplex compression vs. sliding window
 ├── tests/
 │   └── test_foundation.py      # Unit tests for 1.0000 conservation, damping & H2 gating
-├── main.py                     # End-to-end CLI demo running memory compression & void gating
+├── examples/
+│   └── live_agent_demo.py      # Live-agent memory and drift demonstration
+├── live_agent_demo.ipynb        # Interactive live-agent demo
+├── run_multi_x_q.ipynb          # Multi-experiment notebook
 ├── LICENSE
 └── README.md
 ```
@@ -52,11 +52,10 @@ topological-seam-ai-memory/
 # Run foundation unit tests
 PYTHONPATH=. python -m unittest discover -s tests -v
 
-# Run end-to-end epistemic void & memory demo
-PYTHONPATH=. python main.py
+# Run the live-agent demo
+PYTHONPATH=. python examples/live_agent_demo.py
 
 # Run benchmarks
-PYTHONPATH=. python benchmarks/run_gap_detection.py
 PYTHONPATH=. python benchmarks/run_memory_retention.py
 ```
 
