@@ -8,16 +8,14 @@ from typing import Sequence
 from seam_core.core import ConservedSeamCore, SimplexState
 from .simplex_encoder import AISimplexEncoder
 
-
 @dataclass
 class DriftReport:
     """Diagnostic status emitted after each reasoning step."""
     step_index: int
     state: SimplexState
-    status: str              # "NOMINAL", "LOOP_DETECTED", "DRIFT_SHOCK", or "CRITICAL_HALT"
+    status: str              # "NOMINAL", "GROUNDED_LOCK", "LOOP_DETECTED", "DRIFT_SHOCK", or "CRITICAL_HALT"
     seam_shear: float
     correction_prompt: str
-
 
 class DriftMonitor:
     """
@@ -53,9 +51,16 @@ class DriftMonitor:
         self.trajectory.append(next_state)
         step_idx = len(self.trajectory)
 
-        # Check for repetitive looping (novelty E collapses while C stays elevated)
+        # Recognize verbatim factual grounding (high B) separately from unproductive looping
+        is_grounded_lock = (
+            not next_state.in_shock
+            and next_state.B >= 0.45
+            and next_state.C <= 0.40
+        )
+
         is_looping = (
-            step_idx >= 3
+            not is_grounded_lock
+            and step_idx >= 3
             and next_state.pre_E < 0.22
             and next_state.pre_C > 0.38
         )
@@ -101,10 +106,11 @@ class DriftMonitor:
                 ),
             )
 
+        status_label = "GROUNDED_LOCK" if is_grounded_lock else "NOMINAL"
         return DriftReport(
             step_index=step_idx,
             state=next_state,
-            status="NOMINAL",
+            status=status_label,
             seam_shear=round(next_state.seam_shear, 4),
             correction_prompt="",
         )
