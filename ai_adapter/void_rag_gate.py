@@ -13,7 +13,6 @@ from seam_core.topology import (
 )
 from .simplex_encoder import AISimplexEncoder
 
-
 @dataclass
 class MemoryNode:
     """Represents an indexed context chunk or memory item on the simplex."""
@@ -22,7 +21,6 @@ class MemoryNode:
     state: SimplexState
     keywords: list[str] = field(default_factory=list)
 
-
 @dataclass
 class GapDirective:
     """Actionable gate decision returned prior to LLM response generation."""
@@ -30,7 +28,6 @@ class GapDirective:
     void: TopologicalVoid | None
     retrieval_mode: str
     suggested_query: str
-
 
 class VoidRAGGate:
     """
@@ -62,7 +59,11 @@ class VoidRAGGate:
         return anchors
 
     def ingest_context(self, node_id: str, text: str) -> MemoryNode:
-        """Encodes a context chunk onto the conserved simplex and stores it."""
+        """Encodes a context chunk onto the conserved simplex (deduplicated by node_id)."""
+        for existing in self.nodes:
+            if existing.node_id == node_id:
+                return existing
+
         reference_texts = [n.text for n in self.nodes[-5:]]
         state = self.encoder.encode_step(text, reference_context=reference_texts)
         node = MemoryNode(
@@ -86,7 +87,7 @@ class VoidRAGGate:
         context_pool = list(active_nodes) if active_nodes is not None else self.nodes
         reference_texts = [n.text for n in context_pool]
         prompt_state = self.encoder.encode_step(
-            user_prompt, reference_context=reference_texts
+            user_prompt, reference_context=reference_texts, dry_run=True
         )
 
         combined_states = [n.state for n in context_pool] + [prompt_state]
@@ -105,7 +106,6 @@ class VoidRAGGate:
         anchors = self._extract_anchor_terms(user_prompt)
         anchor_phrase = " ".join(anchors) if anchors else "core subject"
 
-        # Translate the dominant missing simplex axis into an epistemic query
         if detected_void.dominant_deficit == "B":
             mode = "GROUNDING_EVIDENCE"
             query = (
