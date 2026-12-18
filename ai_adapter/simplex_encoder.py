@@ -18,11 +18,9 @@ EMPIRICAL_MARKERS = {
     "benchmark", "benchmarks", "documented", "exceeds", "under",
 }
 
-
 def _tokenize(text: str) -> list[str]:
     raw = re.findall(r"\b[a-zA-Z0-9_]+\b", text.lower())
     return [t for t in raw if t not in STOP_WORDS and len(t) > 1]
-
 
 class AISimplexEncoder:
     """Encodes text chunks and reasoning steps into conserved (E, B, C, O) states."""
@@ -36,6 +34,7 @@ class AISimplexEncoder:
         text: str,
         reference_context: Iterable[str] = (),
         current_state: SimplexState | None = None,
+        dry_run: bool = False,
     ) -> SimplexState:
         state = current_state or SimplexState()
         tokens = _tokenize(text)
@@ -51,7 +50,8 @@ class AISimplexEncoder:
         # 1. Measure Change (E): Content-word novelty
         novel_tokens = token_set - self.seen_vocabulary
         novelty_ratio = len(novel_tokens) / len(token_set)
-        self.seen_vocabulary.update(token_set)
+        if not dry_run:
+            self.seen_vocabulary.update(token_set)
 
         # 2. Measure Balance (B): Grounding minus unverified empirical/numeric demands
         unverified_demands = {
